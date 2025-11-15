@@ -1,0 +1,157 @@
+/* 从 Google Fonts 导入字体 - 必须在 @tailwind 之前 */
+@import url('https://fonts.googleapis.com/css2?family=Praise&family=Inria+Serif:wght@300;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply w-full h-full overflow-hidden;
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  * {
+    @apply m-0 p-0 box-border;
+  }
+}
+
+/* 系统字体回退方案 */
+@font-face {
+  font-family: 'PingFang HK';
+  src: local('PingFang HK'), local('PingFangHK-Light'), local('PingFang SC');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF Pro';
+  src: local('SF Pro'), local('SFPro-Semibold'), local('SF Pro Display');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* CSS 变量 */
+:root {
+  /* 颜色 */
+  --color-bg-primary: #f4f1ec;
+  --color-bg-white: #ffffff;
+  --color-bg-black: #000000;
+  --color-text-primary: #000000;
+  --color-text-white: #ffffff;
+  --color-border-gray: #cdcdcd;
+
+  /* 尺寸 */
+  --app-width: 440px;
+  --app-height: 956px;
+  --border-radius-page: 60px;
+  --border-radius-button: 90px;
+  --border-radius-card: 30px;
+
+  /* 字体大小 */
+  --font-size-logo: 80px;
+  --font-size-title: 20px;
+  --font-size-body: 16px;
+  --font-size-small: 10px;
+
+  /* 间距 */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* 通用工具类 */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.relative {
+  position: relative;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+/* 页面过渡动画 */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+/* 移动端优化 */
+@media (max-width: 480px) {
+  #app {
+    padding: 0;
+  }
+}
+
+/* 禁用文本选择（移动端） */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* 触摸反馈 */
+.touch-feedback:active {
+  opacity: 0.7;
+  transform: scale(0.98);
+}
